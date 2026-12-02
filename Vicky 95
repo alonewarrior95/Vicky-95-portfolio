@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[आपका नाम] की सार्वजनिक प्रोफ़ाइल</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f4f7f9;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 2rem auto;
+            padding: 2rem;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .headline {
+            font-size: 1.2rem;
+            color: #e67e22; /* एक आकर्षक रंग */
+            margin-bottom: 1rem;
+        }
+
+        section {
+            margin-bottom: 2rem;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #34495e;
+            border-bottom: 2px solid #e67e22;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            margin-bottom: 1rem;
+            text-align: justify;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            background: #e8f8f5;
+            border: 1px solid #a2d9ce;
+            color: #16a085;
+            padding: 0.5rem 1rem;
+            margin: 0.5rem;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        .project-item {
+            margin-bottom: 1.5rem;
+            border: 1px solid #ddd;
+            padding: 1rem;
+            border-radius: 4px;
+        }
+
+        .project-title {
+            font-weight: bold;
+            color: #2c3e50;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-links {
+            text-align: center;
+        }
+
+        .contact-links a {
+            display: inline-block;
+            margin: 0 0.5rem;
+            color: #333;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-links a:hover {
+            color: #e67e22;
+        }
+
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #7f8c8d;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>[आपका नाम]</h1>
+        <p class="headline">[आपकी पेशेवर हेडलाइन - उदाहरण: इच्छुक सॉफ्टवेयर इंजीनियर | डेटा विज्ञान विशेषज्ञ]</p>
+        <div class="contact-links">
+            <a href="mailto:[आपका ईमेल]">ईमेल</a>
+            <a href="[आपके LinkedIn प्रोफ़ाइल का URL]" target="_blank">LinkedIn</a>
+            <a href="[आपके GitHub प्रोफ़ाइल का URL]" target="_blank">GitHub</a>
+        </div>
+    </header>
+
+    <section>
+        <h2>मेरे बारे में</h2>
+        <p>
+            नमस्ते! मैं [आपका नाम] हूँ। मैं [आपकी शैक्षणिक पृष्ठभूमि - उदाहरण: कम्प्यूटर साइंस का छात्र/छात्रा हूँ, जो [आपके कॉलेज का नाम] से [आपकी डिग्री/वर्ष] कर रहा/रही हूँ]।
+            मुझे [आपकी रुचि के क्षेत्र - उदाहरण: सॉफ्टवेयर डेवलपमेंट, डेटा एनालिटिक्स और कृत्रिम बुद्धिमत्ता (AI)] में गहरी रुचि है।
+            मैं हमेशा नई चीजें सीखने और अपनी समस्याओं को सुलझाने के कौशल को विकसित करने के लिए तत्पर रहता/रहती हूँ।
+        </p>
+    </section>
+
+    <section>
+        <h2>कौशल (Skills)</h2>
+        <ul>
+            <li>Python</li>
+            <li>JavaScript</li>
+            <li>SQL</li>
+            <li>HTML/CSS</li>
+            <li>Git</li>
+            <li>[आपका अन्य कौशल 1]</li>
+            <li>[आपका अन्य कौशल 2]</li>
+            <li>[आपका अन्य कौशल 3]</li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>प्रमुख प्रोजेक्ट्स</h2>
+
+        <div class="project-item">
+            <p class="project-title">[प्रोजेक्ट का नाम 1]</p>
+            <p>
+                [प्रोजेक्ट का विवरण 1 - यह क्या करता है? आपने इसे क्यों बनाया? इसमें कौन-कौन सी तकनीक का उपयोग किया गया है?]
+                <br>
+                <a href="[प्रोजेक्ट का लाइव लिंक या GitHub रेपो लिंक]" target="_blank">और देखें</a>
+            </p>
+        </div>
+
+        <div class="project-item">
+            <p class="project-title">[प्रोजेक्ट का नाम 2]</p>
+            <p>
+                [प्रोजेक्ट का विवरण 2 - यह क्या करता है? आपने इसे क्यों बनाया? इसमें कौन-कौन सी तकनीक का उपयोग किया गया है?]
+                <br>
+                <a href="[प्रोजेक्ट का लाइव लिंक या GitHub रेपो लिंक]" target="_blank">और देखें</a>
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; [आपका नाम] - [वर्तमान वर्ष]. बनाया गया है Unstop प्रोफाइल के लिए।</p>
+    </footer>
+</div>
+
+</body>
+</html>
