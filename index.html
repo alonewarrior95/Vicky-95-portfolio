@@ -1,1 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vicky 95 - 3D &amp; Unity Assets</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #ffffff;
+            --bg-soft: #f8fafc;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --accent: #ea580c;
+            --accent-hover: #c2410c;
+            --border: #e2e8f0;
+            --success: #0d9488;
+            --danger: #dc2626;
+        }
 
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(180deg, #e2e8f0 0%, #f1f5f9 100%);
+            color: var(--text-main);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Top Navigation */
+        .navbar {
+            background: rgba(15, 23, 42, 0.96);
+            backdrop-filter: blur(8px);
+            color: #fff;
+            padding: 0.75rem 1.2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.2);
+        }
+
+        .brand-wrap {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            cursor: pointer;
+        }
+
+        .v-logo-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+            overflow: hidden;
+        }
+
+        .brand-title {
+            font-size: 1.25rem;
+            font-weight: 800;
+            letter-spacing: 0.4px;
+            color: #fff;
+        }
+
+        .brand-title span {
+            color: #fb923c;
+        }
+
+        /* Secret Stylish Vicky Admin Button */
+        .secret-vicky-btn {
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #f8fafc;
+            border: 1px solid rgba(251, 146, 60, 0.45);
+            padding: 0.42rem 0.95rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 0 0 0 rgba(234, 88, 12, 0);
+        }
+
+        .secret-vicky-btn:hover,
+        .secret-vicky-btn.active {
+            background: linear-gradient(135deg, var(--accent) 0%, #f59e0b 100%);
+            color: #fff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(234, 88, 12, 0.35);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 1.25rem auto 2.5rem auto;
+            padding: 1.5rem;
+            background: var(--bg-card);
+            border-radius: 14px;
+            box-shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid var(--border);
+        }
+
+        /* Top Search Section */
+        .top-search-section {
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .search-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.65rem;
+        }
+
+        .search-controls input {
+            flex: 2.2;
+            min-width: 210px;
+            padding: 0.72rem 0.95rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.98rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        .search-controls input:focus,
+        .search-controls select:focus,
+        input:focus,
+        textarea:focus,
+        select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(234, 88, 12, 0.14);
+        }
+
+        .search-controls select {
+            flex: 1;
+            min-width: 165px;
+            padding: 0.72rem 0.85rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        /* Hero Header */
+        .hero {
+            text-align: center;
+            padding: 0.5rem 0 1.4rem 0;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .hero h1 {
+            margin: 0 0 0.35rem 0;
+            font-size: 2.1rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .hero p {
+            margin: 0 0 0.9rem 0;
+            color: var(--accent);
+            font-weight: 600;
+            font-size: 1.02rem;
+        }
+
+        .email-pill {
+            display: inline-block;
+            background: #fff7ed;
+            color: #9a3412;
+            border: 1px solid #fed7aa;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        h2 {
+            font-size: 1.35rem;
+            margin: 0 0 1rem 0;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        h2::before {
+            content: "";
+            width: 5px;
+            height: 20px;
+            border-radius: 4px;
+            background: var(--accent);
+            display: inline-block;
+        }
+
+        /* Assets Grid */
+        .assets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+            gap: 1.25rem;
+        }
+
+        .asset-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.18s ease, box-shadow 0.18s ease;
+        }
+
+        .asset-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.09);
+        }
+
+        .asset-media-box {
+            background: #0f172a;
+            position: relative;
+        }
+
+        .asset-media {
+            width: 100%;
+            height: 190px;
+            object-fit: cover;
+            display: block;
+        }
+
+        video.asset-media {
+            background: #000;
+        }
+
+        .no-media-placeholder {
+            height: 150px;
+            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .asset-body {
+            padding: 1rem;
+        }
+
+        .card-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-tag {
+            background: #f1f5f9;
+            color: #334155;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 0.22rem 0.6rem;
+            border-radius: 6px;
+        }
+
+        .price-tag {
+            background: #ecfdf5;
+            color: #047857;
+            border: 1px solid #a7f3d0;
+            font-size: 0.85rem;
+            font-weight: 800;
+            padding: 0.22rem 0.65rem;
+            border-radius: 6px;
+        }
+
+        .asset-title {
+            font-size: 1.12rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin: 0 0 0.45rem 0;
+        }
+
+        .asset-detail {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin: 0.35rem 0;
+        }
+
+        .asset-detail strong {
+            color: var(--text-main);
+        }
+
+        .asset-footer {
+            padding: 0 1rem 1rem 1rem;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            padding: 0.6rem 0.85rem;
+            background: var(--bg-dark);
+            color: #fff;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.88rem;
+            transition: background 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background: var(--accent);
+        }
+
+        .file-label-only {
+            display: block;
+            text-align: center;
+            padding: 0.5rem;
+            background: var(--bg-soft);
+            border: 1px dashed #cbd5e1;
+            border-radius: 8px;
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        /* Admin Section */
+        .admin-panel-box {
+            max-width: 640px;
+            margin: 0 auto;
+            background: var(--bg-soft);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: block;
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 0.35rem;
+            color: var(--text-main);
+        }
+
+        input[type="text"],
+        input[type="password"],
+        textarea,
+        select {
+            width: 100%;
+            padding: 0.65rem 0.8rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: #fff;
+            color: var(--text-main);
+        }
+
+        input[type="file"] {
+            width: 100%;
+            padding: 0.45rem;
+            background: #fff;
+            border: 1px dashed #94a3b8;
+            border-radius: 8px;
+            font-size: 0.88rem;
+        }
+
+        .btn {
+            border: none;
+            padding: 0.65rem 1.2rem;
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.92rem;
+            cursor: pointer;
+            transition: opacity 0.2s ease, background 0.2s ease;
+        }
+
+        .btn:hover {
+            opacity: 0.93;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        .btn-dark {
+            background: var(--bg-dark);
+            color: #fff;
+        }
+
+        .btn-muted {
+            background: #64748b;
+            color: #fff;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: #fff;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.84rem;
+        }
+
+        .manage-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 0.85rem 1rem;
+            margin-bottom: 0.75rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .msg-ok {
+            margin-top: 0.75rem;
+            font-weight: 700;
+            color: var(--success);
+            font-size: 0.92rem;
+        }
+
+        .msg-err {
+            margin-top: 0.75rem;
+            font-weight: 700;
+            color: var(--danger);
+            font-size: 0.92rem;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 2rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.88rem;
+        }
+    </style>
+</head>
+<body>
+
+<nav class="navbar">
+    <div class="brand-wrap" onclick="openUserView()">
+        <div class="v-logo-box" title="Vicky 95">
+            <!-- V 3D Building / Architectural Icon -->
+            <svg width="28" height="28" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 12L17 8L28 42L22 54L8 12Z" fill="#0284c7"/>
+                <path d="M17 8L24 11L32 36L28 42L17 8Z" fill="#38bdf8"/>
+                <path d="M56 12L47 8L36 42L42 54L56 12Z" fill="#0369a1"/>
+                <path d="M47 8L40 11L32 36L36 42L47 8Z" fill="#7dd3fc"/>
+                <path d="M22 54L32 36L42 54L32 59L22 54Z" fill="#0f172a"/>
+            </svg>
+        </div>
+        <div class="brand-title">Vicky <span>95</span></div>
+    </div>
+
+    <!-- Secret Stylish Admin Trigger -->
+    <button type="button" id="secretVickyBtn" class="secret-vicky-btn" onclick="toggleAdminView()">Vicky</button>
+</nav>
+
+<div class="container">
+
+    <!-- ================= USER VIEW ================= -->
+    <div id="userView">
+        <!-- Search Bar Right at the Top -->
+        <div class="top-search-section">
+            <div class="search-controls">
+                <input type="text" id="searchInput" placeholder="Search 3D model, price, Unity info, description..." oninput="renderUserAssets()">
+                <select id="categoryFilter" onchange="renderUserAssets()">
+                    <option value="ALL">All Categories</option>
+                    <option value="3D Model Generate">3D Model Generate</option>
+                    <option value="Unity Asset">Unity Asset</option>
+                    <option value="3D Vehicle Model">3D Vehicle Model</option>
+                    <option value="3D Building / Environment">3D Building / Environment</option>
+                </select>
+            </div>
+        </div>
+
+        <header class="hero">
+            <h1>Vicky 95</h1>
+            <p>3D Model Generate &bull; Unity Assets &bull; Photos &amp; Videos</p>
+            <a class="email-pill" href="mailto:harronkhanji@gmail.com">harronkhanji@gmail.com</a>
+        </header>
+
+        <section>
+            <h2>3D &amp; Unity Assets</h2>
+            <div id="userAssetsGrid" class="assets-grid"></div>
+        </section>
+    </div>
+
+    <!-- ================= ADMIN VIEW ================= -->
+    <div id="adminView" class="hidden">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; flex-wrap:wrap; gap:0.5rem;">
+            <h2 style="margin:0;">Vicky Admin Studio</h2>
+            <button type="button" class="btn btn-dark" onclick="openUserView()">Back to User Page</button>
+        </div>
+
+        <!-- Login Box -->
+        <div id="adminLoginCard" class="admin-panel-box">
+            <h3 style="margin-top:0;">Admin Sign In</h3>
+            <div class="form-group">
+                <label for="adminNameInput">Name</label>
+                <input type="text" id="adminNameInput" autocomplete="username">
+            </div>
+            <div class="form-group">
+                <label for="adminPassInput">Password</label>
+                <input type="password" id="adminPassInput" autocomplete="current-password">
+            </div>
+            <button type="button" class="btn btn-primary" onclick="loginAdmin()">Login</button>
+            <div id="loginMsg"></div>
+        </div>
+
+        <!-- Dashboard Box -->
+        <div id="adminDashboardCard" class="admin-panel-box hidden">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1.2rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
+                <div>
+                    <strong>Vicky 95</strong> <span style="color:var(--success); font-size:0.85rem; font-weight:700;">&bull; Active</span>
+                </div>
+                <button type="button" class="btn btn-muted" onclick="logoutAdmin()">Logout</button>
+            </div>
+
+            <h3 style="margin-top:0;">Upload New 3D Asset</h3>
+
+            <div class="form-group">
+                <label for="assetTitleInput">Title *</label>
+                <input type="text" id="assetTitleInput" placeholder="e.g. Modern Car 3D Model">
+            </div>
+
+            <div class="form-group">
+                <label for="assetPriceInput">Price *</label>
+                <input type="text" id="assetPriceInput" placeholder="e.g. $15 / PKR 2500 / Free">
+            </div>
+
+            <div class="form-group">
+                <label for="assetCategoryInput">Category</label>
+                <select id="assetCategoryInput">
+                    <option value="Unity Asset">Unity Asset</option>
+                    <option value="3D Model Generate">3D Model Generate</option>
+                    <option value="3D Vehicle Model">3D Vehicle Model</option>
+                    <option value="3D Building / Environment">3D Building / Environment</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="assetUnityInput">Unity Information *</label>
+                <textarea id="assetUnityInput" rows="2" placeholder="Scale 1:1m, Pivot grounded, Standard/URP ready, clean normals..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="assetDescInput">Description *</label>
+                <textarea id="assetDescInput" rows="3" placeholder="Asset details..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="assetPhotoInput">Photo (JPG / PNG / WebP)</label>
+                <input type="file" id="assetPhotoInput" accept="image/*">
+            </div>
+
+            <div class="form-group">
+                <label for="assetVideoInput">Video (MP4 / WebM)</label>
+                <input type="file" id="assetVideoInput" accept="video/*">
+            </div>
+
+            <div class="form-group">
+                <label for="assetModelInput">3D Model File (.fbx, .obj, .glb, .zip, etc.)</label>
+                <input type="file" id="assetModelInput">
+            </div>
+
+            <button type="button" class="btn btn-primary" onclick="uploadAsset()">Publish Asset</button>
+            <div id="uploadMsg"></div>
+
+            <hr style="margin:1.6rem 0; border:0; border-top:1px solid var(--border);">
+
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.8rem; flex-wrap:wrap; gap:0.5rem;">
+                <h3 style="margin:0;">Manage Assets</h3>
+                <button type="button" class="btn btn-muted" style="padding:0.4rem 0.75rem; font-size:0.82rem;" onclick="restoreSamples()">Restore Samples</button>
+            </div>
+            <div id="adminManageList"></div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 Vicky 95 &bull; harronkhanji@gmail.com
+    </footer>
+</div>
+
+<script>
+    const ADMIN_NAME = "Vicky 95";
+    const ADMIN_PASS = "Vicky9548@#UNITY";
+    const AUTH_KEY = "vicky95_studio_authed";
+    const SEEDED_FLAG = "vicky95_db_seeded_v2";
+
+    const DB_NAME = "Vicky95StudioDB_v2";
+    const DB_VERSION = 1;
+    const STORE_NAME = "assets_store";
+
+    const sampleAssets = [
+        {
+            id: "sample-car-95",
+            createdAt: 2000,
+            title: "3D Vehicle Exterior & Interior",
+            price: "Custom",
+            category: "3D Vehicle Model",
+            unityInfo: "Scale: 1 unit = 1m | Pivot: Grounded | Standard/URP ready",
+            description: "Clean 3D vehicle asset prepared for Unity scenes and game builds.",
+            photoBlob: null,
+            videoBlob: null,
+            modelBlob: null,
+            modelFileName: "Vehicle_Model.fbx"
+        },
+        {
+            id: "sample-building-95",
+            createdAt: 1000,
+            title: "3D Building & Environment Pack",
+            price: "Custom",
+            category: "3D Building / Environment",
+            unityInfo: "Scale: Metric 1:1 | Pivot: Base origin | Clean normals & colliders",
+            description: "3D building and environment model built for Unity integration.",
+            photoBlob: null,
+            videoBlob: null,
+            modelBlob: null,
+            modelFileName: "Building_Asset.glb"
+        }
+    ];
+
+    let assetsCache = [];
+    let objectUrls = [];
+
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const req = indexedDB.open(DB_NAME, DB_VERSION);
+            req.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.createObjectStore(STORE_NAME, { keyPath: "id" });
+                }
+            };
+            req.onsuccess = () => resolve(req.result);
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function putAsset(item) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.put(item);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function deleteAssetById(id) {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readwrite");
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.delete(id);
+            req.onsuccess = () => resolve();
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function refreshAssetsCache() {
+        const db = await openDB();
+        return new Promise((resolve, reject) => {
+            const tx = db.transaction(STORE_NAME, "readonly");
+            const store = tx.objectStore(STORE_NAME);
+            const req = store.getAll();
+            req.onsuccess = async () => {
+                let rows = req.result || [];
+                const alreadySeeded = localStorage.getItem(SEEDED_FLAG) === "true";
+
+                if (rows.length === 0 && !alreadySeeded) {
+                    for (const sample of sampleAssets) {
+                        await putAsset(sample);
+                    }
+                    localStorage.setItem(SEEDED_FLAG, "true");
+                    rows = [...sampleAssets];
+                }
+
+                assetsCache = rows.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                resolve(assetsCache);
+            };
+            req.onerror = () => reject(req.error);
+        });
+    }
+
+    async function restoreSamples() {
+        for (const sample of sampleAssets) {
+            await putAsset({ ...sample, createdAt: Date.now() + Math.floor(Math.random() * 100) });
+        }
+        localStorage.setItem(SEEDED_FLAG, "true");
+        await refreshAssetsCache();
+        renderAdminList();
+        renderUserAssets();
+        const msg = document.getElementById("uploadMsg");
+        msg.className = "msg-ok";
+        msg.textContent = "Sample assets restored.";
+    }
+
+    function esc(str) {
+        const div = document.createElement("div");
+        div.textContent = str || "";
+        return div.innerHTML;
+    }
+
+    function clearObjectUrls() {
+        objectUrls.forEach(u => URL.revokeObjectURL(u));
+        objectUrls = [];
+    }
+
+    function openUserView() {
+        document.getElementById("adminView").classList.add("hidden");
+        document.getElementById("userView").classList.remove("hidden");
+        document.getElementById("secretVickyBtn").classList.remove("active");
+        renderUserAssets();
+    }
+
+    function toggleAdminView() {
+        const adminView = document.getElementById("adminView");
+        const isCurrentlyOpen = !adminView.classList.contains("hidden");
+        if (isCurrentlyOpen) {
+            openUserView();
+            return;
+        }
+        document.getElementById("userView").classList.add("hidden");
+        adminView.classList.remove("hidden");
+        document.getElementById("secretVickyBtn").classList.add("active");
+        syncAdminAuthUI();
+    }
+
+    function loginAdmin() {
+        const name = document.getElementById("adminNameInput").value.trim();
+        const pass = document.getElementById("adminPassInput").value;
+        const msg = document.getElementById("loginMsg");
+
+        if (name === ADMIN_NAME && pass === ADMIN_PASS) {
+            sessionStorage.setItem(AUTH_KEY, "1");
+            document.getElementById("adminPassInput").value = "";
+            msg.textContent = "";
+            syncAdminAuthUI();
+        } else {
+            msg.className = "msg-err";
+            msg.textContent = "Invalid credentials.";
+        }
+    }
+
+    function logoutAdmin() {
+        sessionStorage.removeItem(AUTH_KEY);
+        document.getElementById("adminPassInput").value = "";
+        syncAdminAuthUI();
+    }
+
+    function syncAdminAuthUI() {
+        const authed = sessionStorage.getItem(AUTH_KEY) === "1";
+        document.getElementById("adminLoginCard").classList.toggle("hidden", authed);
+        document.getElementById("adminDashboardCard").classList.toggle("hidden", !authed);
+        if (authed) {
+            renderAdminList();
+        }
+    }
+
+    async function uploadAsset() {
+        if (sessionStorage.getItem(AUTH_KEY) !== "1") return;
+
+        const title = document.getElementById("assetTitleInput").value.trim();
+        const price = document.getElementById("assetPriceInput").value.trim();
+        const category = document.getElementById("assetCategoryInput").value;
+        const unityInfo = document.getElementById("assetUnityInput").value.trim();
+        const description = document.getElementById("assetDescInput").value.trim();
+        const photoFile = document.getElementById("assetPhotoInput").files[0] || null;
+        const videoFile = document.getElementById("assetVideoInput").files[0] || null;
+        const modelFile = document.getElementById("assetModelInput").files[0] || null;
+        const msg = document.getElementById("uploadMsg");
+
+        if (!title || !price || !unityInfo || !description) {
+            msg.className = "msg-err";
+            msg.textContent = "Please fill Title, Price, Unity Information, and Description.";
+            return;
+        }
+
+        const record = {
+            id: "item-" + Date.now() + "-" + Math.random().toString(36).slice(2, 7),
+            createdAt: Date.now(),
+            title,
+            price,
+            category,
+            unityInfo,
+            description,
+            photoBlob: photoFile,
+            videoBlob: videoFile,
+            modelBlob: modelFile,
+            modelFileName: modelFile ? modelFile.name : ""
+        };
+
+        try {
+            await putAsset(record);
+            localStorage.setItem(SEEDED_FLAG, "true");
+            await refreshAssetsCache();
+
+            document.getElementById("assetTitleInput").value = "";
+            document.getElementById("assetPriceInput").value = "";
+            document.getElementById("assetUnityInput").value = "";
+            document.getElementById("assetDescInput").value = "";
+            document.getElementById("assetPhotoInput").value = "";
+            document.getElementById("assetVideoInput").value = "";
+            document.getElementById("assetModelInput").value = "";
+
+            msg.className = "msg-ok";
+            msg.textContent = "Asset uploaded successfully.";
+            renderAdminList();
+            renderUserAssets();
+        } catch (err) {
+            msg.className = "msg-err";
+            msg.textContent = "Upload failed. Try smaller media files.";
+        }
+    }
+
+    async function handleDeleteAsset(id) {
+        try {
+            await deleteAssetById(id);
+            localStorage.setItem(SEEDED_FLAG, "true");
+            await refreshAssetsCache();
+            renderAdminList();
+            renderUserAssets();
+        } catch (err) {
+            const msg = document.getElementById("uploadMsg");
+            msg.className = "msg-err";
+            msg.textContent = "Could not delete asset.";
+        }
+    }
+
+    function renderAdminList() {
+        const container = document.getElementById("adminManageList");
+        if (!assetsCache.length) {
+            container.innerHTML = "<p style='color:var(--text-muted); font-size:0.9rem;'>No assets available.</p>";
+            return;
+        }
+
+        container.innerHTML = assetsCache.map(item => `
+            <div class="manage-item">
+                <div>
+                    <div><strong>${esc(item.title)}</strong> &bull; <span style="color:var(--success); font-weight:700;">${esc(item.price)}</span></div>
+                    <div style="font-size:0.82rem; color:var(--text-muted);">${esc(item.category)}${item.modelFileName ? " &bull; " + esc(item.modelFileName) : ""}</div>
+                </div>
+                <button type="button" class="btn btn-danger" onclick="handleDeleteAsset('${esc(item.id)}')">Delete</button>
+            </div>
+        `).join("");
+    }
+
+    function renderUserAssets() {
+        clearObjectUrls();
+        const grid = document.getElementById("userAssetsGrid");
+        const q = document.getElementById("searchInput").value.trim().toLowerCase();
+        const cat = document.getElementById("categoryFilter").value;
+
+        const list = assetsCache.filter(item => {
+            const catMatch = cat === "ALL" || item.category === cat;
+            const hay = `${item.title} ${item.price} ${item.category} ${item.unityInfo} ${item.description} ${item.modelFileName}`.toLowerCase();
+            const qMatch = !q || hay.includes(q);
+            return catMatch && qMatch;
+        });
+
+        if (!list.length) {
+            grid.innerHTML = "<p style='color:var(--text-muted);'>No matching 3D assets found.</p>";
+            return;
+        }
+
+        grid.innerHTML = list.map(item => {
+            let mediaBlock = `<div class="no-media-placeholder">3D Asset Preview</div>`;
+            if (item.videoBlob) {
+                const vUrl = URL.createObjectURL(item.videoBlob);
+                objectUrls.push(vUrl);
+                mediaBlock = `<div class="asset-media-box"><video class="asset-media" src="${vUrl}" controls playsinline></video></div>`;
+            } else if (item.photoBlob) {
+                const pUrl = URL.createObjectURL(item.photoBlob);
+                objectUrls.push(pUrl);
+                mediaBlock = `<div class="asset-media-box"><img class="asset-media" src="${pUrl}" alt="${esc(item.title)}"></div>`;
+            }
+
+            let extraPhoto = "";
+            if (item.videoBlob && item.photoBlob) {
+                const pUrl2 = URL.createObjectURL(item.photoBlob);
+                objectUrls.push(pUrl2);
+                extraPhoto = `<img class="asset-media" style="margin-top:0.5rem; border-radius:8px;" src="${pUrl2}" alt="${esc(item.title)}">`;
+            }
+
+            let fileAction = "";
+            if (item.modelBlob) {
+                const mUrl = URL.createObjectURL(item.modelBlob);
+                objectUrls.push(mUrl);
+                fileAction = `<a class="download-btn" href="${mUrl}" download="${esc(item.modelFileName || 'model.fbx')}">Download ${esc(item.modelFileName || '3D Model')}</a>`;
+            } else if (item.modelFileName) {
+                fileAction = `<div class="file-label-only">${esc(item.modelFileName)}</div>`;
+            }
+
+            return `
+                <article class="asset-card">
+                    <div>
+                        ${mediaBlock}
+                        <div class="asset-body">
+                            <div class="card-top-row">
+                                <span class="category-tag">${esc(item.category)}</span>
+                                <span class="price-tag">${esc(item.price)}</span>
+                            </div>
+                            <h3 class="asset-title">${esc(item.title)}</h3>
+                            <p class="asset-detail"><strong>Unity Info:</strong> ${esc(item.unityInfo)}</p>
+                            <p class="asset-detail">${esc(item.description)}</p>
+                            ${extraPhoto}
+                        </div>
+                    </div>
+                    <div class="asset-footer">
+                        ${fileAction}
+                    </div>
+                </article>
+            `;
+        }).join("");
+    }
+
+    (async function startApp() {
+        await refreshAssetsCache();
+        renderUserAssets();
+        syncAdminAuthUI();
+    })();
+</script>
+
+</body>
+</html>
